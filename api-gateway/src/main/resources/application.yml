@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      routes:
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/users/**
+
+        - id: leave-service
+          uri: lb://leave-service
+          predicates:
+            - Path=/leaves/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
